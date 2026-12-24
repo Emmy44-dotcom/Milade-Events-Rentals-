@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }, 3500);
 
+ 
   // Navigation smooth scrolling
   document.querySelectorAll("nav a").forEach(link => {
     link.addEventListener("click", function(event) {
@@ -27,22 +28,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Booking button
-  const bookingButton = document.querySelector(
-    ".contact .btn"
+   // WhatsApp Booking
+  const bookingButtons = document.querySelectorAll(
+    '.contact .btn, .service-card .btn'
   );
 
-  if (bookingButton) {
-    bookingButton.href =
-      "https://wa.me/?text=" +
+  const phoneNumber = "2348035021947";
+
+  bookingButtons.forEach(button => {
+    button.href =
+      "https://wa.me/" + phoneNumber +
+      "?text=" +
       encodeURIComponent(
-        "Hello Milade Events & Rentals! I would like to make a booking."
+        "Hello Milade Events & Rentals! 👋\n\n" +
+        "I would like to make a booking.\n\n" +
+        "Please provide me with your available services, " +
+        "packages and prices.\n\nThank you!"
       );
-  }
 
-  // Welcome message in browser console
-  console.log(
-    "Welcome to Milade Events & Rentals!"
-  );
-
-});
+    button.target = "_blank";
+  });
