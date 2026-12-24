@@ -28,23 +28,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-   // WhatsApp Booking
-  const bookingButtons = document.querySelectorAll(
-    '.contact .btn, .service-card .btn'
-  );
 
-  const phoneNumber = "2348035021947";
+// WhatsApp Booking
+const bookingButtons = document.querySelectorAll(
+  '.contact .btn, .service-card .btn'
+);
 
-  bookingButtons.forEach(button => {
-    button.href =
-      "https://wa.me/" + phoneNumber +
-      "?text=" +
-      encodeURIComponent(
-        "Hello Milade Events & Rentals! 👋\n\n" +
-        "I would like to make a booking.\n\n" +
-        "Please provide me with your available services, " +
-        "packages and prices.\n\nThank you!"
-      );
+const phoneNumber = "2348035021947";
 
-    button.target = "_blank";
+const message = "Hello Milade Events & Rentals! 👋\n\nI would like to make a booking.\n\nPlease provide me with your available services, packages and prices.\n\nThank you!";
+
+const whatsappLink =
+  "https://wa.me/" + phoneNumber +
+  "?text=" + encodeURIComponent(message);
+
+bookingButtons.forEach(button => {
+  button.addEventListener("click", function(event) {
+    event.preventDefault();
+    window.location.href = whatsappLink;
   });
+});
+
