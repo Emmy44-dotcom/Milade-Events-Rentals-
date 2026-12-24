@@ -1,51 +1,59 @@
 
-// Wait for the page to load
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
 
-  // Opening animation
+  // Opening Animation
   const intro = document.getElementById("intro");
 
-  setTimeout(() => {
-    if (intro) {
+  if (intro) {
+    setTimeout(function () {
       intro.style.display = "none";
-    }
-  }, 3500);
+    }, 3500);
+  }
 
- 
-  // Navigation smooth scrolling
-  document.querySelectorAll("nav a").forEach(link => {
-    link.addEventListener("click", function(event) {
-      const target = document.querySelector(
-        this.getAttribute("href")
-      );
+  // Smooth Navigation
+  document.querySelectorAll("nav a").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      const href = link.getAttribute("href");
 
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({
-          behavior: "smooth"
-        });
+      if (href && href.startsWith("#")) {
+        const target = document.querySelector(href);
+
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({
+            behavior: "smooth"
+          });
+        }
       }
     });
   });
 
+  // WhatsApp Booking
+  const phoneNumber = "2348035021947";
 
-// WhatsApp Booking
-const bookingButtons = document.querySelectorAll(
-  '.contact .btn, .service-card .btn'
-);
+  const message =
+    "Hello Milade Events & Rentals! 👋\n\n" +
+    "I would like to make a booking.\n\n" +
+    "Please provide me with your available services, packages and prices.\n\n" +
+    "Thank you!";
 
-const phoneNumber = "2348035021947";
+  const whatsappLink =
+    "https://api.whatsapp.com/send?phone=" +
+    phoneNumber +
+    "&text=" +
+    encodeURIComponent(message);
 
-const message = "Hello Milade Events & Rentals! 👋\n\nI would like to make a booking.\n\nPlease provide me with your available services, packages and prices.\n\nThank you!";
+  // Connect all booking buttons
+  document.querySelectorAll(
+    ".contact .btn, .service-card .btn"
+  ).forEach(function (button) {
 
-const whatsappLink =
-"https://api.whatsapp.com/send?phone=" + phoneNumber +
-  "?text=" + encodeURIComponent(message);
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
 
-bookingButtons.forEach(button => {
-  button.addEventListener("click", function(event) {
-    event.preventDefault();
-    window.location.href = whatsappLink;
+      window.location.href = whatsappLink;
+    });
+
   });
-});
 
+});
