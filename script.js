@@ -39,7 +39,7 @@ const phoneNumber = "2348035021947";
 const message = "Hello Milade Events & Rentals! 👋\n\nI would like to make a booking.\n\nPlease provide me with your available services, packages and prices.\n\nThank you!";
 
 const whatsappLink =
-  "https://wa.me/" + phoneNumber +
+"https://api.whatsapp.com/send?phone=" + phoneNumber +
   "?text=" + encodeURIComponent(message);
 
 bookingButtons.forEach(button => {
